@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amiga Coreana | Vive Seúl como local</title>
+<meta name="description" content="Alojamiento, espacio para trabajar y una amiga local que te ayuda en tu día a día. Vive y trabaja en Seúl de 2 a 4 semanas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1f2a45;
+  --navy-rgb: 31, 42, 69;
+  --ink: #23262f;
+  --muted: #555b66;
+  --coral: #d6453d;
+  --red: #c23a33;
+  --salmon: #ff8a7d;
+  --cream: #f7f4ef;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --gap: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/27px var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--salmon); outline-offset: 3px; }
+
+.container { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.section { padding-top: 96px; }
+.section-head { margin-bottom: 39px; text-align: center; }
+.section-head h2 { font: 400 44px/56px var(--serif); color: var(--navy); }
+.section-head p { margin-top: 10px; }
+.accent { color: var(--coral); }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 24px; border-radius: 999px; background: var(--red); color: #fff; font: 600 14px/18px var(--sans); letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap; transition: background .2s, color .2s; }
+.btn:hover { background: #a92f29; }
+.btn-outline { min-height: 45px; border: 2px solid #fff; background: transparent; }
+.btn-outline:hover { background: #fff; color: var(--navy); }
+
+/* Logo */
+.logo { display: block; font: 700 25px/28px var(--display); letter-spacing: -.5px; color: #fff; white-space: nowrap; }
+.logo span { color: var(--salmon); }
+.logo small { display: block; font: 400 11px/13px var(--sans); letter-spacing: .6px; color: #d5dbe8; }
+
+/* Cabecera */
+.header { position: absolute; inset: 0 0 auto; z-index: 10; height: 96px; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, .8); background: linear-gradient(rgba(0, 0, 0, .33), rgba(0, 0, 0, 0)); color: #fff; }
+.nav { display: flex; gap: 27px; font: 400 12px/20px var(--sans); letter-spacing: 1.8px; text-transform: uppercase; white-space: nowrap; }
+.nav a:hover, .lang a:hover { color: var(--salmon); }
+.header-side { display: flex; align-items: center; gap: 32px; }
+.lang { font: 600 13px/20px var(--sans); white-space: nowrap; }
+.menu-btn { display: none; }
+
+/* Hero */
+.hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 900px; padding: 116px 24px 116px; text-align: center; color: #fff; background: linear-gradient(rgba(var(--navy-rgb), .42), rgba(var(--navy-rgb), .42)), url("images/hero.jpg") center / cover; }
+.hero h1 { max-width: 900px; font: 400 60px/69px var(--serif); }
+.hero h1 strong { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-skip-ink: none; }
+.hero p { max-width: 640px; margin-top: 23px; font-size: 19px; line-height: 30px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 16px; margin-top: 24px; }
+
+/* Presentación */
+.intro { padding: 111px 0 96px; text-align: center; }
+.intro h2 { font: 400 48px/58px var(--serif); color: var(--ink); }
+.intro-text { max-width: 768px; margin: 29px auto 0; font-size: 18px; line-height: 31px; color: var(--muted); }
+.intro-text h3 { margin-bottom: 5px; font: 600 18px/31px var(--sans); color: var(--ink); }
+.intro-text p + h3 { margin-top: 31px; }
+
+/* Mosaicos */
+.mosaic { display: grid; gap: var(--gap); }
+.mosaic-top { display: grid; gap: var(--gap); grid-template-columns: 359fr 471fr 359fr; height: 440px; }
+.mosaic-top > *, .mosaic-row > * { min-width: 0; min-height: 0; overflow: hidden; }
+.mosaic-row { display: grid; gap: var(--gap); grid-template-columns: repeat(4, 1fr); grid-auto-rows: 280px; }
+.quote { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 52px; background: #f3f3f3; text-align: center; }
+.quote img { flex: none; width: 96px; height: 96px; border-radius: 50%; }
+.quote blockquote { margin-top: 18px; font-size: 16px; line-height: 27px; }
+.quote .author { margin-top: 14px; font: 500 14px/26px var(--sans); letter-spacing: 2px; text-transform: uppercase; }
+.quote .role { margin-top: 10px; font-size: 11px; line-height: 20px; letter-spacing: 1.2px; text-transform: uppercase; color: #6b7078; }
+
+/* Paquete */
+.package { display: grid; grid-template-columns: 380fr 400fr 420fr; min-height: 620px; }
+.package-photo { position: relative; }
+.package-photo img { position: absolute; inset: 0; }
+.package-main { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px 64px; }
+.tag { padding: 3px 12px; border-radius: 999px; background: var(--salmon); color: var(--navy); font-size: 14px; font-weight: 600; }
+.package-main h3 { margin-top: 14px; font: 700 32px/44px var(--display); letter-spacing: -.3px; color: var(--navy); white-space: nowrap; }
+.package-main ul { margin-top: 13px; display: grid; gap: 10px; }
+.package-main li { position: relative; padding-left: 18px; }
+.package-main li::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--coral); }
+.price { margin: 14px 0 13px; font: 700 22px/33px var(--display); }
+.package-extra { display: flex; flex-direction: column; justify-content: center; padding: 40px 56px; background: var(--navy); color: #fff; }
+.package-extra h3 { margin-bottom: 15px; font: 700 22px/32px var(--display); }
+.package-extra li { padding: 13px 0 11px; border-bottom: 2px solid #3a4560; }
+.package-extra li + li { margin-top: 15px; }
+.package-extra p { max-width: 230px; margin-top: 16px; font-size: 14px; line-height: 21px; color: #bcc5d8; }
+
+/* Qué incluye */
+#paquete { padding-bottom: 95px; }
+.stay { padding-bottom: 96px; }
+.stay-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.stay-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 520px; padding: 0 32px 31px; overflow: hidden; color: #fff; }
+.stay-card img { position: absolute; inset: 0; }
+.stay-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(18, 24, 40, 0) 35%, rgba(18, 24, 40, .92)); }
+.stay-card h3, .stay-card p, .stay-card .more { position: relative; z-index: 1; }
+.stay-card h3 { font: 700 26px/34px var(--display); }
+.stay-card p { min-height: 72px; margin-top: 7px; font-size: 16px; line-height: 24px; color: #e6e9f0; }
+.stay-card .more { margin-top: 8px; font: 600 15px/24px var(--sans); color: var(--salmon); }
+.stay-card:hover .more { text-decoration: underline; }
+.stay-grid img, .guide-card img, .insta img { transition: transform .4s; }
+.stay-card:hover img, .guide-card:hover img, .insta a:hover img { transform: scale(1.04); }
+
+/* Cómo funciona */
+.how { padding-bottom: 95px; background: var(--cream); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.steps li { padding: 40px 32px; border-radius: 20px; background: #fff; text-align: center; }
+.steps .icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: var(--navy); color: #fff; }
+.steps .icon svg { width: 32px; height: 32px; }
+.steps li:first-child .icon { background: var(--coral); }
+.steps .label { margin-top: 11px; font: 600 14px/20px var(--sans); letter-spacing: 1.7px; color: var(--coral); }
+.steps h3 { margin-top: 10px; font: 700 22px/30px var(--display); color: var(--navy); }
+.steps p:last-child { margin-top: 11px; font-size: 16px; line-height: 24px; }
+.how-action { margin-top: 40px; text-align: center; }
+
+/* Iconos de línea */
+.line-icon { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* Guías */
+.guides .mosaic-top { grid-template-columns: 294fr 600fr 294fr; height: 460px; }
+.featured { background: #fafafa; }
+.featured img { width: 128px; height: 128px; }
+.featured .label { margin-top: 13px; font: 600 12px/26px var(--sans); letter-spacing: 1.7px; text-transform: uppercase; color: var(--coral); }
+.featured blockquote { max-width: 460px; margin-top: 13px; font: 400 28px/38px var(--serif); }
+.featured .author { letter-spacing: 2.8px; }
+.featured .role { margin-top: 10px; }
+.featured .more { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--coral); }
+.featured .more:hover { text-decoration: underline; }
+.guide-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 24px 23px; color: #fff; }
+.guide-card img { position: absolute; inset: 0; }
+.guide-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0, 0, 0, .62)); }
+.guide-card span, .guide-card h3 { position: relative; z-index: 1; }
+.guide-card span { margin-bottom: 4px; font: 600 11px/18px var(--sans); letter-spacing: 1.4px; text-transform: uppercase; }
+.guide-card h3 { font: 700 20px/24px var(--display); }
+
+/* Instagram */
+.instagram { padding-bottom: 96px; }
+.insta-head { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+.insta-head .badge { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--navy); color: #fff; }
+.insta-head .badge svg { width: 30px; height: 30px; }
+.insta-head h2 { font: 400 34px/44px var(--serif); color: var(--navy); }
+.insta-head p { font-size: 16px; }
+.insta-head .btn { margin-left: auto; }
+.insta { display: grid; gap: var(--gap); grid-template-columns: repeat(6, 1fr); }
+.insta a { height: 190px; overflow: hidden; }
+
+/* Llamada final */
+.cta { padding: 140px 24px; text-align: center; color: #fff; background: linear-gradient(rgba(var(--navy-rgb), .45), rgba(var(--navy-rgb), .45)), url("images/cta.jpg") center / cover; }
+.cta h2 { font: 400 48px/60px var(--serif); }
+.cta p { margin: 22px 0 24px; }
+
+/* Pie */
+.footer { padding: 64px 0 32px; background: var(--navy); color: #fff; font-size: 15px; line-height: 24px; }
+.footer-main { display: flex; justify-content: space-between; padding-bottom: 40px; border-bottom: 1px solid #3a4560; }
+.footer-brand p, .legal, .copyright { color: #bcc5d8; }
+.footer-brand p { margin-top: 7px; font-size: 14px; }
+.social { display: flex; gap: 10px; margin-top: 8px; }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #5a6480; border-radius: 50%; transition: background .2s, color .2s; }
+.social a:hover { background: #fff; color: var(--navy); }
+.social svg { width: 22px; height: 22px; }
+.footer-links { display: grid; grid-template: repeat(3, 24px) / 174px 124px; grid-auto-flow: column; gap: 12px 0; }
+.legal { display: grid; gap: 9px; align-content: start; }
+.footer-links a:hover, .legal a:hover { text-decoration: underline; }
+.copyright { margin-top: 24px; font-size: 14px; }
+/* WhatsApp */
+.whatsapp { position: fixed; right: 120px; bottom: 32px; z-index: 20; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #25d366; box-shadow: 0 6px 18px rgba(0, 0, 0, .2); transition: transform .2s; }
+.whatsapp:hover { transform: scale(1.06); }
+.whatsapp svg { width: 32px; height: 32px; fill: #fff; }
+
+/* Tableta y móvil */
+@media (max-width: 1180px) {
+  .header { padding: 0 24px; }
+  .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+  .menu-btn svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .header-side { gap: 16px; }
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 24px 16px; background: var(--navy); font-size: 14px; }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px 0; }
+  .whatsapp { right: 24px; bottom: 24px; }
+  .package { grid-template-columns: 1fr 1fr; }
+  .package-extra { grid-column: 1 / -1; }
+  .package-main { padding: 48px 40px; }
+  .steps { gap: 16px; }
+  .steps li { padding: 32px 20px; }
+}
+@media (max-width: 760px) {
+  .section { padding-top: 64px; }
+  .section-head h2, .intro h2, .cta h2 { font-size: 34px; line-height: 42px; }
+  .hero { min-height: min(100vh, 760px); }
+  .hero h1 { font-size: 40px; line-height: 50px; }
+  .hero p { font-size: 17px; line-height: 27px; }
+  .header .btn { display: none; }
+  .intro { padding: 64px 0; }
+  .intro-text { font-size: 17px; line-height: 28px; }
+  .mosaic-top, .guides .mosaic-top { grid-template-columns: 1fr 1fr; grid-template-rows: auto 240px; height: auto; }
+  .mosaic-top .quote { grid-column: 1 / -1; order: -1; padding: 40px 24px; }
+  .mosaic-row { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; }
+  .featured blockquote { font-size: 24px; line-height: 33px; }
+  .guide-card { padding: 0 16px 16px; }
+  .guide-card h3 { font-size: 18px; }
+  .package { grid-template-columns: 1fr; }
+  .package-photo { height: 340px; }
+  .package-main, .package-extra { padding: 40px 24px; }
+  #paquete { padding-bottom: 0; }
+  .stay { padding-bottom: 64px; }
+  .stay-grid { grid-template-columns: 1fr; gap: var(--gap); }
+  .stay-card { height: 420px; padding: 0 24px 24px; }
+  .stay-card p { min-height: 0; }
+  .steps { grid-template-columns: 1fr; }
+  .how { padding-bottom: 64px; }
+  .insta { grid-template-columns: repeat(3, 1fr); }
+  .insta a { height: auto; aspect-ratio: 1; }
+  .instagram { padding-bottom: 64px; }
+  .cta { padding: 96px 24px; }
+  .insta-head { flex-wrap: wrap; margin-bottom: 28px; }
+  .insta-head > div { flex: 1; min-width: 0; }
+  .insta-head h2 { font-size: 27px; line-height: 36px; }
+  .insta-head p { overflow-wrap: anywhere; }
+  .insta-head .btn { width: 100%; margin-left: 0; }
+  .footer-main { flex-direction: column; gap: 32px; }
+  .footer-links { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#inicio">Amiga <span>Coreana</span><small>Workation en Seúl</small></a>
+  <nav class="nav" id="menu" aria-label="Principal">
+    <a href="#paquete">Paquete</a>
+    <a href="#alojamiento">Alojamiento</a>
+    <a href="#donde-trabajar">Dónde trabajar</a>
+    <a href="#local-friend">Local Friend</a>
+    <a href="#guias">Guía de Seúl</a>
+    <a href="#sobre-mi">Sobre mí</a>
+  </nav>
+  <div class="header-side">
+    <!-- PENDIENTE: enlazar EN con la versión en inglés -->
+    <div class="lang"><a href="#inicio" aria-current="true">ES</a> | <a href="#inicio" lang="en">EN</a></div>
+    <a class="btn btn-outline" href="#contacto">Contacto</a>
+    <button class="menu-btn" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <h1>Vive Seúl <strong>como local</strong>, con una <strong>amiga coreana</strong></h1>
+    <p>Alojamiento, espacio para trabajar y una amiga local que te ayuda en tu día a día. No vienes de turista: vienes a vivir Seúl unas semanas.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#paquete">Ver el paquete</a>
+      <a class="btn btn-outline" href="mailto:hola@amigacoreana.com">Escríbenos por e-mail</a>
+    </div>
+  </section>
+
+  <section class="intro container">
+    <h2>Te invitamos a <span class="accent">vivir Seúl</span></h2>
+    <div class="intro-text">
+      <h3>¿Sueñas con trabajar en remoto desde otra ciudad, y no solo de paso?</h3>
+      <p>Viajar unos días es fácil. Vivir unas semanas en un país nuevo es otra cosa: dónde dormir, dónde trabajar, cómo moverte y a quién preguntar.</p>
+      <h3>Hace 15 años viví tres meses en Vancouver trabajando en remoto.</h3>
+      <p>Tenía casa, wifi y escritorio. Lo que me faltaba era alguien con quien compartir el día a día. Por eso nació Amiga Coreana.</p>
+      <h3>Seoul Work Stay: tu vida en Seúl, ya organizada.</h3>
+      <p>Alojamiento, espacio para trabajar, ayuda local y una amiga coreana cada semana. Tú solo tienes que venir.</p>
+    </div>
+  </section>
+
+  <section class="mosaic container" id="sobre-mi" aria-label="La vida en Seúl">
+    <div class="mosaic-top">
+      <img src="images/hanok.jpg" alt="Callejón junto a casas hanok">
+      <div class="quote">
+        <img src="images/avatar.jpg" alt="">
+        <blockquote>“Quiero que en Seúl tengas lo que a mí me faltó en Vancouver: una amiga local desde el primer día.”</blockquote>
+        <p class="author">— Yeojin</p>
+        <p class="role">Fundadora de Amiga Coreana</p>
+      </div>
+      <img src="images/otono.jpg" alt="Calle de Seúl con ginkgos amarillos en otoño">
+    </div>
+    <div class="mosaic-row">
+      <img src="images/mercado-pescado.jpg" alt="Mercado tradicional de Seúl">
+      <img src="images/parque-noche.jpg" alt="Paseo arbolado de noche">
+      <img src="images/cielo.jpg" alt="Cielo azul sobre un parque de Seúl">
+      <img src="images/cafe-ventana.jpg" alt="Café con mesa junto a la ventana">
+    </div>
+  </section>
+
+  <section class="section container" id="paquete">
+    <div class="section-head">
+      <h2>El paquete <span class="accent">Seoul Work Stay</span></h2>
+      <p>Un paquete base para 2 a 4 semanas. Añade solo los servicios que necesites.</p>
+    </div>
+    <div class="package">
+      <div class="package-photo"><img src="images/paquete.jpg" alt="Barra de una cafetería de Seúl"></div>
+      <div class="package-main">
+        <span class="tag">2 a 4 semanas</span>
+        <h3>Seoul Work Stay</h3>
+        <ul>
+          <li>Alojamiento con wifi y escritorio</li>
+          <li>Coworking o work lounge</li>
+          <li>Guía práctica para vivir en Seúl</li>
+          <li>Ayuda local (concierge) durante tu estancia</li>
+          <li>Local Friend: unas horas juntas cada semana</li>
+        </ul>
+        <!-- PENDIENTE: precio definitivo -->
+        <p class="price">Desde ₩0000</p>
+        <a class="btn" href="#contacto">Consultar fechas</a>
+      </div>
+      <div class="package-extra">
+        <h3>Servicios opcionales</h3>
+        <ul>
+          <li>Recogida y traslado al aeropuerto</li>
+          <li>Tours y experiencias</li>
+          <li>Acompañamiento extra</li>
+          <li>Otros servicios locales</li>
+        </ul>
+        <p>Algunos servicios se hacen con empresas locales de confianza.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section stay container">
+    <div class="section-head">
+      <h2>Todo lo que incluye <span class="accent">tu estancia</span></h2>
+      <p>Dónde vivir, dónde trabajar y alguien a quien preguntar.</p>
+    </div>
+    <!-- PENDIENTE: enlazar cada tarjeta con su página -->
+    <div class="stay-grid">
+      <a class="stay-card" id="alojamiento" href="#alojamiento">
+        <img src="images/incluye-alojamiento.jpg" alt="">
+        <h3>Alojamiento</h3>
+        <p>Estudios y residencias con wifi rápido y escritorio, en barrios como Mapo, Seongsu o Gangnam.</p>
+        <span class="more">Ver alojamientos →</span>
+      </a>
+      <a class="stay-card" id="donde-trabajar" href="#donde-trabajar">
+        <img src="images/incluye-donde-trabajar.jpg" alt="">
+        <h3>Dónde trabajar</h3>
+        <p>Espacios de coworking y cafés para trabajar, con precios y cómo usarlos.</p>
+        <span class="more">Ver espacios →</span>
+      </a>
+      <a class="stay-card" id="local-friend" href="#local-friend">
+        <img src="images/incluye-local-friend.jpg" alt="">
+        <h3>Local Friend</h3>
+        <p>Una vez por semana quedamos unas horas: el mercado, un trámite, tu barrio o un café. Como tener una amiga en Seúl.</p>
+        <span class="more">Cómo funciona →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section how">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cómo <span class="accent">funciona</span></h2>
+        <p>Sin registros ni cuentas. Hablamos contigo y preparamos tu estancia.</p>
+      </div>
+      <ol class="steps">
+        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 2.5 9.2l8 4.3L14.8 21.5zM21 3 10.5 13.5"/></svg></div><p class="label">Paso 1</p><h3>Envía tu consulta</h3><p>Cuéntanos fechas, duración y qué necesitas. Recibes una copia en tu email.</p></li>
+        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H20v16l-2.7-1.7-2.6 1.7-2.7-1.7L9.3 20l-2.6-1.7L4 20V8.5zM10 9h6M9 13h5"/></svg></div><p class="label">Paso 2</p><h3>Preparamos tu plan</h3><p>Te respondemos en 24 horas por email o WhatsApp con opciones y precio.</p></li>
+        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="2"/><path d="M3.5 10h17M7 14.5h4"/></svg></div><p class="label">Paso 3</p><h3>Pagas online y llegas</h3><p>Te enviamos el enlace de pago y la guía de llegada. Nosotros nos ocupamos del resto.</p></li>
+      </ol>
+      <p class="how-action"><a class="btn" href="#contacto">Empezar mi consulta</a></p>
+    </div>
+  </section>
+
+  <section class="section guides container" id="guias">
+    <div class="section-head">
+      <h2>Guías para <span class="accent">tu estancia</span></h2>
+      <p>Lo último del blog Amiga Coreana.</p>
+    </div>
+    <!-- PENDIENTE: sustituir la portada del blog por el enlace de cada artículo -->
+    <div class="mosaic">
+      <div class="mosaic-top">
+        <img src="images/latte.jpg" alt="Café con leche con arte latte">
+        <div class="quote featured">
+          <img src="images/avatar.jpg" alt="">
+          <p class="label">Guía destacada</p>
+          <blockquote>“Cafés para trabajar en Seúl: wifi, enchufes y normas no escritas”</blockquote>
+          <p class="author">— Amiga Coreana</p>
+          <p class="role">Trabaja en Seúl · Blog</p>
+          <a class="more" href="https://todosobrecoreahoy.tistory.com">Leer la guía →</a>
+        </div>
+        <img src="images/atardecer.jpg" alt="Atardecer sobre Seúl entre ramas de árbol">
+      </div>
+      <div class="mosaic-row">
+        <a class="guide-card" href="https://todosobrecoreahoy.tistory.com"><img src="images/guia-esim.jpg" alt=""><span>Planifica tu estancia</span><h3>eSIM o USIM en Corea (2026)</h3></a>
+        <a class="guide-card" href="https://todosobrecoreahoy.tistory.com"><img src="images/guia-snacks.jpg" alt=""><span>Vive en Seúl</span><h3>Snacks de invierno en Corea</h3></a>
+        <a class="guide-card" href="#sobre-mi"><img src="images/alojamiento.jpg" alt=""><span>Sobre mí</span><h3>Quién está detrás de Amiga Coreana</h3></a>
+        <a class="guide-card" href="https://todosobrecoreahoy.tistory.com"><img src="images/local-friend.jpg" alt=""><span>Todas las guías</span><h3>Ver todas las guías →</h3></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section instagram container">
+    <div class="insta-head">
+      <span class="badge"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg></span>
+      <div>
+        <h2>Síguenos en <span class="accent">Instagram</span></h2>
+        <p>@hello.amigacoreana · Seúl día a día: cafés, barrios y consejos rápidos.</p>
+      </div>
+      <a class="btn" href="https://www.instagram.com/hello.amigacoreana">Seguir</a>
+    </div>
+    <div class="insta">
+      <a href="https://www.instagram.com/hello.amigacoreana"><img src="images/ig-1.jpg" alt="Fruta en un mercado de Seúl"></a>
+      <a href="https://www.instagram.com/hello.amigacoreana"><img src="images/ig-2.jpg" alt="Sacos de guindilla seca"></a>
+      <a href="https://www.instagram.com/hello.amigacoreana"><img src="images/guia-snacks.jpg" alt="Tartaletas de huevo"></a>
+      <a href="https://www.instagram.com/hello.amigacoreana"><img src="images/ig-4.jpg" alt="Torre Namsan al atardecer"></a>
+      <a href="https://www.instagram.com/hello.amigacoreana"><img src="images/ig-5.jpg" alt="Entrada del mercado Yeongcheon"></a>
+      <a href="https://www.instagram.com/hello.amigacoreana"><img src="images/ig-6.jpg" alt="Fachada de una cafetería"></a>
+    </div>
+  </section>
+
+  <section class="cta" id="contacto">
+    <h2>Ven a vivir Seúl unas semanas</h2>
+    <p>Cuéntanos tus fechas y te respondemos en menos de 24 horas.</p>
+    <a class="btn" href="mailto:hola@amigacoreana.com">Enviar consulta</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="logo" href="#inicio">Amiga <span>Coreana</span><small>Workation en Seúl</small></a>
+        <p>Un pedacito de Seúl.</p>
+        <!-- PENDIENTE: el icono de WhatsApp lleva a #contacto hasta tener el número -->
+        <div class="social">
+          <a href="https://www.instagram.com/hello.amigacoreana" aria-label="Instagram"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg></a>
+          <a href="https://todosobrecoreahoy.tistory.com" aria-label="Blog"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15v15h-15zM8 9h8M8 12h8M8 15h5"/></svg></a>
+          <a href="#contacto" aria-label="WhatsApp"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.9z"/></svg></a>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#paquete">Paquete</a></li>
+        <li><a href="#alojamiento">Alojamiento</a></li>
+        <li><a href="#donde-trabajar">Dónde trabajar</a></li>
+        <li><a href="#local-friend">Local Friend</a></li>
+        <li><a href="#guias">Guía de Seúl</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <!-- PENDIENTE: páginas legales -->
+      <ul class="legal">
+        <li><a href="#">Términos de uso</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Política de reembolso</a></li>
+      </ul>
+    </div>
+    <p class="copyright">© 2027 Amiga Coreana</p>
+  </div>
+</footer>
+
+<!-- PENDIENTE: cambiar href por https://wa.me/<número con prefijo, sin signos> -->
+<a class="whatsapp" href="#contacto" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42"/></svg>
+</a>
+
+<script>
+  const menu = document.getElementById('menu');
+  const menuBtn = document.querySelector('.menu-btn');
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+</script>
+</body>
+</html>
