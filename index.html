@@ -83,6 +83,12 @@ a { color: inherit; text-decoration: none; }
 .quote .author { margin-top: 14px; font: 500 14px/26px var(--sans); letter-spacing: 2px; text-transform: uppercase; }
 .quote .role { margin-top: 10px; font-size: 11px; line-height: 20px; letter-spacing: 1.2px; text-transform: uppercase; color: #6b7078; }
 
+#mosaico .quote { background: var(--cream); color: var(--navy); }
+#mosaico .quote img { width: 156px; height: 156px; padding: 4px; border: 3px solid var(--navy); background: #fff; }
+#mosaico .quote blockquote { max-width: 372px; margin-top: 16px; font: 400 21px/33px var(--serif); }
+#mosaico .quote blockquote strong { font-weight: 700; color: var(--coral); }
+#mosaico .quote .author { font-weight: 600; }
+
 /* Dos servicios */
 .services { display: grid; grid-template-columns: 1fr 1fr; }
 .service { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 640px; padding: 48px; overflow: hidden; color: #fff; }
@@ -177,6 +183,11 @@ a { color: inherit; text-decoration: none; }
   .whatsapp { right: 24px; bottom: 24px; }
   .steps { gap: 16px; }
   .steps li { padding: 32px 20px; }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  #mosaico .quote { padding: 20px; }
+  #mosaico .quote img { width: 112px; height: 112px; }
+  #mosaico .quote blockquote { font-size: 18px; line-height: 28px; }
 }
 @media (max-width: 760px) {
   .section { padding-top: 64px; }
@@ -295,9 +306,9 @@ a { color: inherit; text-decoration: none; }
     <div class="mosaic-top">
       <img src="images/hanok.jpg" alt="Callejón junto a casas hanok">
       <div class="quote">
-        <img src="images/avatar.jpg" alt="">
-        <blockquote>“Quiero que en Seúl tengas lo que a mí me faltó en Vancouver: una amiga local desde el primer día.”</blockquote>
-        <p class="author">· Yeojin ·</p>
+        <img src="images/yeojin.jpg" alt="">
+        <blockquote>“Quiero que en Seúl tengas lo que a mí me faltó en Vancouver: <strong>una amiga local</strong> desde el primer día.”</blockquote>
+        <p class="author">· Tu amiga Yeojin ·</p>
         <p class="role">Fundadora de Amiga Coreana</p>
       </div>
       <img src="images/otono.jpg" alt="Calle de Seúl con ginkgos amarillos en otoño">
