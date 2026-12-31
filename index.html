@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amiga Coreana | Vive Seúl como local</title>
-<meta name="description" content="Alojamiento, espacio para trabajar y una amiga local que te ayuda en tu día a día. Vive y trabaja en Seúl de 2 a 4 semanas.">
+<meta name="description" content="¿Vienes a Corea de viaje o a trabajar en remoto? Ayuda local en español, antes de venir y mientras estás en Seúl.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;700&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
@@ -54,21 +54,20 @@ a { color: inherit; text-decoration: none; }
 /* Cabecera */
 .header { position: absolute; inset: 0 0 auto; z-index: 10; height: 96px; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, .8); background: linear-gradient(rgba(0, 0, 0, .33), rgba(0, 0, 0, 0)); color: #fff; }
 .nav { display: flex; gap: 27px; font: 400 12px/20px var(--sans); letter-spacing: 1.8px; text-transform: uppercase; white-space: nowrap; }
-.nav a:hover, .lang a:hover { color: var(--salmon); }
-.header-side { display: flex; align-items: center; gap: 32px; }
-.lang { font: 600 13px/20px var(--sans); white-space: nowrap; }
+.nav a:hover { color: var(--salmon); }
+.header-side { display: flex; align-items: center; }
 .menu-btn { display: none; }
 
 /* Hero */
-.hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 900px; padding: 116px 24px 116px; text-align: center; color: #fff; background: linear-gradient(rgba(var(--navy-rgb), .42), rgba(var(--navy-rgb), .42)), url("images/hero.jpg") center / cover; }
+.hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 900px; padding: 116px 24px 116px; text-align: center; color: #fff; background: linear-gradient(rgba(var(--navy-rgb), .5), rgba(var(--navy-rgb), .8)), url("images/hero.jpg") center / cover; }
 .hero h1 { max-width: 900px; font: 400 60px/69px var(--serif); }
 .hero h1 strong { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; text-decoration-skip-ink: none; }
-.hero p { max-width: 640px; margin-top: 23px; font-size: 19px; line-height: 30px; }
+.hero p { max-width: 600px; margin-top: 23px; font-size: 19px; line-height: 30px; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 16px; margin-top: 24px; }
 
-/* Presentación */
-.intro { padding: 111px 0 96px; text-align: center; }
-.intro h2 { font: 400 48px/58px var(--serif); color: var(--ink); }
+/* Por qué */
+.intro { padding: 120px 0 96px; text-align: center; }
+.intro h2 { font: 400 44px/56px var(--serif); color: var(--navy); }
 .intro-text { max-width: 768px; margin: 29px auto 0; font-size: 18px; line-height: 31px; color: var(--muted); }
 .intro-text h3 { margin-bottom: 5px; font: 600 18px/31px var(--sans); color: var(--ink); }
 .intro-text p + h3 { margin-top: 31px; }
@@ -84,37 +83,21 @@ a { color: inherit; text-decoration: none; }
 .quote .author { margin-top: 14px; font: 500 14px/26px var(--sans); letter-spacing: 2px; text-transform: uppercase; }
 .quote .role { margin-top: 10px; font-size: 11px; line-height: 20px; letter-spacing: 1.2px; text-transform: uppercase; color: #6b7078; }
 
-/* Paquete */
-.package { display: grid; grid-template-columns: 380fr 400fr 420fr; min-height: 620px; }
-.package-photo { position: relative; }
-.package-photo img { position: absolute; inset: 0; }
-.package-main { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px 64px; }
+/* Dos servicios */
+.services { display: grid; grid-template-columns: 1fr 1fr; }
+.service { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 640px; padding: 48px; overflow: hidden; color: #fff; }
+.service > img { position: absolute; inset: 0; }
+.service::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(var(--navy-rgb), .15), rgba(var(--navy-rgb), .8) 50%, rgba(var(--navy-rgb), .97)); }
+.service > :not(img) { position: relative; z-index: 1; }
 .tag { padding: 3px 12px; border-radius: 999px; background: var(--salmon); color: var(--navy); font-size: 14px; font-weight: 600; }
-.package-main h3 { margin-top: 14px; font: 700 32px/44px var(--display); letter-spacing: -.3px; color: var(--navy); white-space: nowrap; }
-.package-main ul { margin-top: 13px; display: grid; gap: 10px; }
-.package-main li { position: relative; padding-left: 18px; }
-.package-main li::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--coral); }
-.price { margin: 14px 0 13px; font: 700 22px/33px var(--display); }
-.package-extra { display: flex; flex-direction: column; justify-content: center; padding: 40px 56px; background: var(--navy); color: #fff; }
-.package-extra h3 { margin-bottom: 15px; font: 700 22px/32px var(--display); }
-.package-extra li { padding: 13px 0 11px; border-bottom: 2px solid #3a4560; }
-.package-extra li + li { margin-top: 15px; }
-.package-extra p { max-width: 230px; margin-top: 16px; font-size: 14px; line-height: 21px; color: #bcc5d8; }
-
-/* Qué incluye */
-#paquete { padding-bottom: 95px; }
-.stay { padding-bottom: 96px; }
-.stay-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-.stay-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 520px; padding: 0 32px 31px; overflow: hidden; color: #fff; }
-.stay-card img { position: absolute; inset: 0; }
-.stay-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(18, 24, 40, 0) 35%, rgba(18, 24, 40, .92)); }
-.stay-card h3, .stay-card p, .stay-card .more { position: relative; z-index: 1; }
-.stay-card h3 { font: 700 26px/34px var(--display); }
-.stay-card p { min-height: 72px; margin-top: 7px; font-size: 16px; line-height: 24px; color: #e6e9f0; }
-.stay-card .more { margin-top: 8px; font: 600 15px/24px var(--sans); color: var(--salmon); }
-.stay-card:hover .more { text-decoration: underline; }
-.stay-grid img, .guide-card img, .insta img { transition: transform .4s; }
-.stay-card:hover img, .guide-card:hover img, .insta a:hover img { transform: scale(1.04); }
+.service h3 { margin-top: 16px; font: 700 33px/44px var(--display); letter-spacing: -.3px; }
+.service p { min-height: 52px; margin: 14px -10px 0 0; line-height: 26px; }
+.service ul { display: grid; gap: 10px; margin: 16px 0 28px; }
+.service li { position: relative; padding-left: 18px; }
+.service li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--salmon); }
+#mosaico { padding-bottom: 96px; }
+.guide-card img, .insta img { transition: transform .4s; }
+.guide-card:hover img, .insta a:hover img { transform: scale(1.04); }
 
 /* Cómo funciona */
 .how { padding-bottom: 95px; background: var(--cream); }
@@ -164,7 +147,7 @@ a { color: inherit; text-decoration: none; }
 .cta p { margin: 22px 0 24px; }
 
 /* Pie */
-.footer { padding: 64px 0 32px; background: var(--navy); color: #fff; font-size: 15px; line-height: 24px; }
+.footer { padding: 64px 0 40px; background: var(--navy); color: #fff; font-size: 15px; line-height: 24px; }
 .footer-main { display: flex; justify-content: space-between; padding-bottom: 40px; border-bottom: 1px solid #3a4560; }
 .footer-brand p, .legal, .copyright { color: #bcc5d8; }
 .footer-brand p { margin-top: 7px; font-size: 14px; }
@@ -175,7 +158,7 @@ a { color: inherit; text-decoration: none; }
 .footer-links { display: grid; grid-template: repeat(3, 24px) / 174px 124px; grid-auto-flow: column; gap: 12px 0; }
 .legal { display: grid; gap: 9px; align-content: start; }
 .footer-links a:hover, .legal a:hover { text-decoration: underline; }
-.copyright { margin-top: 24px; font-size: 14px; }
+.copyright { margin-top: 40px; font-size: 14px; }
 /* WhatsApp */
 .whatsapp { position: fixed; right: 120px; bottom: 32px; z-index: 20; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #25d366; box-shadow: 0 6px 18px rgba(0, 0, 0, .2); transition: transform .2s; }
 .whatsapp:hover { transform: scale(1.06); }
@@ -187,13 +170,11 @@ a { color: inherit; text-decoration: none; }
   .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
   .menu-btn svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .header-side { gap: 16px; }
+  .service { padding: 40px 32px; }
   .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 24px 16px; background: var(--navy); font-size: 14px; }
   .nav.open { display: flex; }
   .nav a { padding: 12px 0; }
   .whatsapp { right: 24px; bottom: 24px; }
-  .package { grid-template-columns: 1fr 1fr; }
-  .package-extra { grid-column: 1 / -1; }
-  .package-main { padding: 48px 40px; }
   .steps { gap: 16px; }
   .steps li { padding: 32px 20px; }
 }
@@ -212,14 +193,11 @@ a { color: inherit; text-decoration: none; }
   .featured blockquote { font-size: 24px; line-height: 33px; }
   .guide-card { padding: 0 16px 16px; }
   .guide-card h3 { font-size: 18px; }
-  .package { grid-template-columns: 1fr; }
-  .package-photo { height: 340px; }
-  .package-main, .package-extra { padding: 40px 24px; }
-  #paquete { padding-bottom: 0; }
-  .stay { padding-bottom: 64px; }
-  .stay-grid { grid-template-columns: 1fr; gap: var(--gap); }
-  .stay-card { height: 420px; padding: 0 24px 24px; }
-  .stay-card p { min-height: 0; }
+  .services { grid-template-columns: 1fr; gap: var(--gap); }
+  .service { min-height: 560px; padding: 32px 24px; }
+  .service h3 { font-size: 30px; line-height: 38px; }
+  .service p { min-height: 0; }
+  #mosaico { padding-bottom: 64px; }
   .steps { grid-template-columns: 1fr; }
   .how { padding-bottom: 64px; }
   .insta { grid-template-columns: repeat(3, 1fr); }
@@ -243,18 +221,14 @@ a { color: inherit; text-decoration: none; }
 <body>
 
 <header class="header">
-  <a class="logo" href="#inicio">Amiga <span>Coreana</span><small>Workation en Seúl</small></a>
+  <a class="logo" href="#inicio">Amiga <span>Coreana</span><small>Tu amiga en Seúl</small></a>
   <nav class="nav" id="menu" aria-label="Principal">
-    <a href="#paquete">Paquete</a>
-    <a href="#alojamiento">Alojamiento</a>
-    <a href="#donde-trabajar">Dónde trabajar</a>
-    <a href="#local-friend">Local Friend</a>
-    <a href="#guias">Guía de Seúl</a>
+    <a href="#viaja-a-tu-ritmo">Viaja a tu ritmo</a>
+    <a href="#work-stay">Work &amp; Stay</a>
+    <a href="#guias">Guía de Corea</a>
     <a href="#sobre-mi">Sobre mí</a>
   </nav>
   <div class="header-side">
-    <!-- PENDIENTE: enlazar EN con la versión en inglés -->
-    <div class="lang"><a href="#inicio" aria-current="true">ES</a> | <a href="#inicio" lang="en">EN</a></div>
     <a class="btn btn-outline" href="#contacto">Contacto</a>
     <button class="menu-btn" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -265,26 +239,60 @@ a { color: inherit; text-decoration: none; }
 <main>
   <section class="hero" id="inicio">
     <h1>Vive Seúl <strong>como local</strong>, con una <strong>amiga coreana</strong></h1>
-    <p>Alojamiento, espacio para trabajar y una amiga local que te ayuda en tu día a día. No vienes de turista: vienes a vivir Seúl unas semanas.</p>
+    <p>¿Vienes de viaje o a trabajar en remoto? Elige tu camino y cuenta con ayuda local en español, antes de venir y mientras estás aquí.</p>
     <div class="hero-actions">
-      <a class="btn" href="#paquete">Ver el paquete</a>
-      <a class="btn btn-outline" href="mailto:hello.amigacoreana@gmail.com">Escríbenos por e-mail</a>
+      <a class="btn" href="#viaja-a-tu-ritmo">Viajo por mi cuenta</a>
+      <a class="btn btn-outline" href="#work-stay">Trabajo en remoto</a>
     </div>
   </section>
 
-  <section class="intro container">
-    <h2>Te invitamos a <span class="accent">vivir Seúl</span></h2>
+  <section class="section container" id="servicios">
+    <div class="section-head">
+      <h2>¿Cómo vienes <span class="accent">a Corea</span>?</h2>
+      <p>Dos formas de venir, la misma amiga en Seúl.</p>
+    </div>
+    <!-- PENDIENTE: enlazar cada botón con la página de su servicio -->
+    <div class="services">
+      <article class="service" id="viaja-a-tu-ritmo">
+        <img src="images/local-friend.jpg" alt="">
+        <span class="tag">1 a 3 semanas</span>
+        <h3>Viaja a tu ritmo</h3>
+        <p>Para quien viaja a Corea por su cuenta y quiere ayuda solo con lo difícil.</p>
+        <ul>
+          <li>Diseño o revisión de tu ruta</li>
+          <li>Reservas de trenes, restaurantes y tours</li>
+          <li>Ayuda por WhatsApp durante el viaje</li>
+        </ul>
+        <a class="btn" href="#contacto">Planear mi viaje</a>
+      </article>
+      <article class="service" id="work-stay">
+        <img src="images/avatar.jpg" alt="">
+        <span class="tag">2 semanas</span>
+        <h3>Korea Work &amp; Stay</h3>
+        <p>Para quien trabaja en remoto y quiere vivir Seúl con todo listo.</p>
+        <ul>
+          <li>Alojamiento con escritorio y wifi</li>
+          <li>Recogida y traslado al aeropuerto</li>
+          <li>Local Friend: medio día contigo</li>
+        </ul>
+        <a class="btn" href="#contacto">Ver el paquete</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="intro container" id="sobre-mi">
+    <h2>Por qué <span class="accent">Amiga Coreana</span></h2>
     <div class="intro-text">
-      <h3>¿Sueñas con trabajar en remoto desde otra ciudad, y no solo de paso?</h3>
-      <p>Viajar unos días es fácil. Vivir unas semanas en un país nuevo es otra cosa: dónde dormir, dónde trabajar, cómo moverte y a quién preguntar.</p>
+      <h3>Vivo en Seúl y te hablo en español.</h3>
+      <p>Te respondo yo, una persona real, antes de tu viaje y mientras estás aquí.</p>
+      <h3>25 años organizando viajes y guía turística titulada en español.</h3>
+      <p>Sé qué reservas piden un número coreano, qué rutas funcionan y qué merece tu tiempo.</p>
       <h3>Hace 15 años viví tres meses en Vancouver trabajando en remoto.</h3>
-      <p>Tenía casa, wifi y escritorio. Lo que me faltaba era alguien con quien compartir el día a día. Por eso nació Amiga Coreana.</p>
-      <h3>Seoul Work Stay: tu vida en Seúl, ya organizada.</h3>
-      <p>Alojamiento, espacio para trabajar, ayuda local y una amiga coreana cada semana. Tú solo tienes que venir.</p>
+      <p>Tenía casa, wifi y escritorio. Me faltaba alguien con quien compartir el día a día. Por eso nació Amiga Coreana.</p>
     </div>
   </section>
 
-  <section class="mosaic container" id="sobre-mi" aria-label="La vida en Seúl">
+  <section class="mosaic container" id="mosaico" aria-label="La vida en Seúl">
     <div class="mosaic-top">
       <img src="images/hanok.jpg" alt="Callejón junto a casas hanok">
       <div class="quote">
@@ -303,78 +311,16 @@ a { color: inherit; text-decoration: none; }
     </div>
   </section>
 
-  <section class="section container" id="paquete">
-    <div class="section-head">
-      <h2>El paquete <span class="accent">Seoul Work Stay</span></h2>
-      <p>Un paquete base para 2 a 4 semanas. Añade solo los servicios que necesites.</p>
-    </div>
-    <div class="package">
-      <div class="package-photo"><img src="images/paquete.jpg" alt="Barra de una cafetería de Seúl"></div>
-      <div class="package-main">
-        <span class="tag">2 a 4 semanas</span>
-        <h3>Seoul Work Stay</h3>
-        <ul>
-          <li>Alojamiento con wifi y escritorio</li>
-          <li>Coworking o work lounge</li>
-          <li>Guía práctica para vivir en Seúl</li>
-          <li>Ayuda local (concierge) durante tu estancia</li>
-          <li>Local Friend: unas horas juntas cada semana</li>
-        </ul>
-        <!-- PENDIENTE: precio definitivo -->
-        <p class="price">Desde ₩0000</p>
-        <a class="btn" href="#contacto">Consultar fechas</a>
-      </div>
-      <div class="package-extra">
-        <h3>Servicios opcionales</h3>
-        <ul>
-          <li>Recogida y traslado al aeropuerto</li>
-          <li>Tours y experiencias</li>
-          <li>Acompañamiento extra</li>
-          <li>Otros servicios locales</li>
-        </ul>
-        <p>Algunos servicios se hacen con empresas locales de confianza.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section stay container">
-    <div class="section-head">
-      <h2>Todo lo que incluye <span class="accent">tu estancia</span></h2>
-      <p>Dónde vivir, dónde trabajar y alguien a quien preguntar.</p>
-    </div>
-    <!-- PENDIENTE: enlazar cada tarjeta con su página -->
-    <div class="stay-grid">
-      <a class="stay-card" id="alojamiento" href="#alojamiento">
-        <img src="images/incluye-alojamiento.jpg" alt="">
-        <h3>Alojamiento</h3>
-        <p>Estudios y residencias con wifi rápido y escritorio, en barrios como Mapo, Seongsu o Gangnam.</p>
-        <span class="more">Ver alojamientos →</span>
-      </a>
-      <a class="stay-card" id="donde-trabajar" href="#donde-trabajar">
-        <img src="images/incluye-donde-trabajar.jpg" alt="">
-        <h3>Dónde trabajar</h3>
-        <p>Espacios de coworking y cafés para trabajar, con precios y cómo usarlos.</p>
-        <span class="more">Ver espacios →</span>
-      </a>
-      <a class="stay-card" id="local-friend" href="#local-friend">
-        <img src="images/incluye-local-friend.jpg" alt="">
-        <h3>Local Friend</h3>
-        <p>Una vez por semana quedamos unas horas: el mercado, un trámite, tu barrio o un café. Como tener una amiga en Seúl.</p>
-        <span class="more">Cómo funciona →</span>
-      </a>
-    </div>
-  </section>
-
   <section class="section how">
     <div class="container">
       <div class="section-head">
         <h2>Cómo <span class="accent">funciona</span></h2>
-        <p>Sin registros ni cuentas. Hablamos contigo y preparamos tu estancia.</p>
+        <p>Sin registros ni cuentas. Nos escribes, te enviamos una propuesta y tú decides.</p>
       </div>
       <ol class="steps">
-        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 2.5 9.2l8 4.3L14.8 21.5zM21 3 10.5 13.5"/></svg></div><p class="label">Paso 1</p><h3>Envía tu consulta</h3><p>Cuéntanos fechas, duración y qué necesitas. Recibes una copia en tu email.</p></li>
-        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H20v16l-2.7-1.7-2.6 1.7-2.7-1.7L9.3 20l-2.6-1.7L4 20V8.5zM10 9h6M9 13h5"/></svg></div><p class="label">Paso 2</p><h3>Preparamos tu plan</h3><p>Te respondemos en 24 horas por email o WhatsApp con opciones y precio.</p></li>
-        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12.5" rx="2"/><path d="M3.5 10h17M7 14.5h4"/></svg></div><p class="label">Paso 3</p><h3>Pagas online y llegas</h3><p>Te enviamos el enlace de pago y la guía de llegada. Nosotros nos ocupamos del resto.</p></li>
+        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 2.5 9.2l8 4.3L14.8 21.5zM21 3 10.5 13.5"/></svg></div><p class="label">Paso 1</p><h3>Envía tu consulta</h3><p>Cuéntanos si vienes de viaje o a trabajar, tus fechas y qué necesitas. Recibes una copia en tu email.</p></li>
+        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H20v16l-2.7-1.7-2.6 1.7-2.7-1.7L9.3 20l-2.6-1.7L4 20V8.5zM10 9h6M9 13h5"/></svg></div><p class="label">Paso 2</p><h3>Recibes tu propuesta</h3><p>Te respondemos por email en 24-48 horas con opciones y un presupuesto claro.</p></li>
+        <li><div class="icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 12.8l3.7 3.7 8.7-8.7"/></svg></div><p class="label">Paso 3</p><h3>Confirmas y empezamos</h3><p>Si te encaja, lo confirmas y seguimos en contacto por WhatsApp.</p></li>
       </ol>
       <p class="how-action"><a class="btn" href="#contacto">Empezar mi consulta</a></p>
     </div>
@@ -382,7 +328,7 @@ a { color: inherit; text-decoration: none; }
 
   <section class="section guides container" id="guias">
     <div class="section-head">
-      <h2>Guías para <span class="accent">tu estancia</span></h2>
+      <h2>Guías para viajar y vivir <span class="accent">en Corea</span></h2>
       <p>Lo último del blog Amiga Coreana.</p>
     </div>
     <!-- PENDIENTE: sustituir la portada del blog por el enlace de cada artículo -->
@@ -428,8 +374,8 @@ a { color: inherit; text-decoration: none; }
   </section>
 
   <section class="cta" id="contacto">
-    <h2>Ven a vivir Seúl unas semanas</h2>
-    <p>Cuéntanos tus fechas y te respondemos en menos de 24 horas.</p>
+    <h2>Cuéntanos cómo quieres venir</h2>
+    <p>De viaje o a trabajar en remoto: te respondemos en 24-48 horas.</p>
     <a class="btn" href="mailto:hello.amigacoreana@gmail.com">Enviar consulta</a>
   </section>
 </main>
@@ -438,7 +384,7 @@ a { color: inherit; text-decoration: none; }
   <div class="container">
     <div class="footer-main">
       <div class="footer-brand">
-        <a class="logo" href="#inicio">Amiga <span>Coreana</span><small>Workation en Seúl</small></a>
+        <a class="logo" href="#inicio">Amiga <span>Coreana</span><small>Tu amiga en Seúl</small></a>
         <p>Un pedacito de Seúl.</p>
         <!-- PENDIENTE: el icono de WhatsApp lleva a #contacto hasta tener el número -->
         <div class="social">
@@ -448,11 +394,11 @@ a { color: inherit; text-decoration: none; }
         </div>
       </div>
       <ul class="footer-links">
-        <li><a href="#paquete">Paquete</a></li>
-        <li><a href="#alojamiento">Alojamiento</a></li>
-        <li><a href="#donde-trabajar">Dónde trabajar</a></li>
-        <li><a href="#local-friend">Local Friend</a></li>
-        <li><a href="#guias">Guía de Seúl</a></li>
+        <li><a href="#viaja-a-tu-ritmo">Viaja a tu ritmo</a></li>
+        <li><a href="#work-stay">Work &amp; Stay</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#guias">Guía de Corea</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
       <!-- PENDIENTE: páginas legales -->
